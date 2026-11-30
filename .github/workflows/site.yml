@@ -38,7 +38,7 @@ jobs:
       - name: Setup BoxLang
         uses: ortus-boxlang/setup-boxlang@1.6.0
         with:
-          modules: bx-cli,bx-sites
+          modules: bx-cli,bx-sites,bx-image
 
       - name: Build the site
         run: boxlang bxSites build
