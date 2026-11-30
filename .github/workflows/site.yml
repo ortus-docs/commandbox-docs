@@ -38,10 +38,7 @@ jobs:
       - name: Setup BoxLang
         uses: ortus-boxlang/setup-boxlang@1.6.0
         with:
-          modules: bx-esapi bx-yaml bx-toml bx-markdown bx-image
-
-      - name: Install bx-sites
-        run: bx-module install bx-sites || install-bx-module bx-sites
+          modules: bx-cli,bx-sites
 
       - name: Build the site
         run: boxlang bxSites build
