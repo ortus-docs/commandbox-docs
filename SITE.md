@@ -18,13 +18,14 @@ The CommandBox website, built with [bx-sites](https://github.com/ortus-boxlang/b
 
 ## Build locally
 
-You need BoxLang 1.18 or newer and the modules below.
+You need BoxLang 1.18 or newer.
 
 ```bash
-bx-module install bx-sites bx-image
-boxlang bxSites build                  # writes site/
-python3 -m http.server -d site        # preview at http://localhost:8000
+bx-module install bx-sites
+bxSites build && bxSites serve
 ```
+
+`bxSites serve` builds the site and serves it locally with live reload. The social cards are drawn with `bx-image`, so if a build stops with `Function [imageNew] not found`, also run `bx-module install bx-image`.
 
 ## Release version
 
