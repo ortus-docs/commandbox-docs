@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+	<url><loc>https://commandbox.boxlang.io/course/15-ci-and-docker/index.html</loc></url>
+	<url><loc>https://commandbox.boxlang.io/index.html</loc></url>
+	<url><loc>https://commandbox.boxlang.io/course/06-dev-dependencies/index.html</loc></url>
+	<url><loc>https://commandbox.boxlang.io/get-started/index.html</loc></url>
+	<url><loc>https://commandbox.boxlang.io/course/01-install-and-verify/index.html</loc></url>
+	<url><loc>https://commandbox.boxlang.io/course/04-installing-packages/index.html</loc></url>
+	<url><loc>https://commandbox.boxlang.io/course/index.html</loc></url>
+	<url><loc>https://commandbox.boxlang.io/course/11-run-scripts/index.html</loc></url>
+	<url><loc>https://commandbox.boxlang.io/course/07-publishing-to-forgebox/index.html</loc></url>
+	<url><loc>https://commandbox.boxlang.io/releases/index.html</loc></url>
+	<url><loc>https://commandbox.boxlang.io/course/10-rewrites-and-ssl/index.html</loc></url>
+	<url><loc>https://commandbox.boxlang.io/course/08-running-a-server/index.html</loc></url>
+	<url><loc>https://commandbox.boxlang.io/course/09-server-json/index.html</loc></url>
+	<url><loc>https://commandbox.boxlang.io/course/12-tasks/index.html</loc></url>
+	<url><loc>https://commandbox.boxlang.io/course/14-testbox-from-the-cli/index.html</loc></url>
+	<url><loc>https://commandbox.boxlang.io/course/02-the-shell-and-repl/index.html</loc></url>
+	<url><loc>https://commandbox.boxlang.io/course/05-versions-and-semver/index.html</loc></url>
+	<url><loc>https://commandbox.boxlang.io/course/13-writing-your-own-commands/index.html</loc></url>
+	<url><loc>https://commandbox.boxlang.io/course/03-your-first-box-json/index.html</loc></url>
+</urlset>

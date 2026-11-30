@@ -1,0 +1,25 @@
+# CommandBox
+
+> The CLI, package manager and embedded server for BoxLang. Install packages, start servers, run tasks and tests.
+
+## Pages
+
+- [CI and Docker](https://commandbox.boxlang.io/course/15-ci-and-docker.md) ([HTML](https://commandbox.boxlang.io/course/15-ci-and-docker/index.html))
+- [CommandBox](https://commandbox.boxlang.io/index.md) ([HTML](https://commandbox.boxlang.io/index.html))
+- [Dev Dependencies](https://commandbox.boxlang.io/course/06-dev-dependencies.md) ([HTML](https://commandbox.boxlang.io/course/06-dev-dependencies/index.html))
+- [Get started](https://commandbox.boxlang.io/get-started/index.md) ([HTML](https://commandbox.boxlang.io/get-started/index.html))
+- [Install and Verify](https://commandbox.boxlang.io/course/01-install-and-verify.md) ([HTML](https://commandbox.boxlang.io/course/01-install-and-verify/index.html))
+- [Installing Packages](https://commandbox.boxlang.io/course/04-installing-packages.md) ([HTML](https://commandbox.boxlang.io/course/04-installing-packages/index.html))
+- [Learn CommandBox](https://commandbox.boxlang.io/course/index.md) ([HTML](https://commandbox.boxlang.io/course/index.html))
+- [Package Scripts](https://commandbox.boxlang.io/course/11-run-scripts.md) ([HTML](https://commandbox.boxlang.io/course/11-run-scripts/index.html))
+- [Publishing to ForgeBox](https://commandbox.boxlang.io/course/07-publishing-to-forgebox.md) ([HTML](https://commandbox.boxlang.io/course/07-publishing-to-forgebox/index.html))
+- [Releases](https://commandbox.boxlang.io/releases/index.md) ([HTML](https://commandbox.boxlang.io/releases/index.html))
+- [Rewrites and SSL](https://commandbox.boxlang.io/course/10-rewrites-and-ssl.md) ([HTML](https://commandbox.boxlang.io/course/10-rewrites-and-ssl/index.html))
+- [Running a Server](https://commandbox.boxlang.io/course/08-running-a-server.md) ([HTML](https://commandbox.boxlang.io/course/08-running-a-server/index.html))
+- [server.json](https://commandbox.boxlang.io/course/09-server-json.md) ([HTML](https://commandbox.boxlang.io/course/09-server-json/index.html))
+- [Task Runners](https://commandbox.boxlang.io/course/12-tasks.md) ([HTML](https://commandbox.boxlang.io/course/12-tasks/index.html))
+- [TestBox from the CLI](https://commandbox.boxlang.io/course/14-testbox-from-the-cli.md) ([HTML](https://commandbox.boxlang.io/course/14-testbox-from-the-cli/index.html))
+- [The Shell and REPL](https://commandbox.boxlang.io/course/02-the-shell-and-repl.md) ([HTML](https://commandbox.boxlang.io/course/02-the-shell-and-repl/index.html))
+- [Versions and Semver](https://commandbox.boxlang.io/course/05-versions-and-semver.md) ([HTML](https://commandbox.boxlang.io/course/05-versions-and-semver/index.html))
+- [Writing Your Own Commands](https://commandbox.boxlang.io/course/13-writing-your-own-commands.md) ([HTML](https://commandbox.boxlang.io/course/13-writing-your-own-commands/index.html))
+- [Your First box.json](https://commandbox.boxlang.io/course/03-your-first-box-json.md) ([HTML](https://commandbox.boxlang.io/course/03-your-first-box-json/index.html))
