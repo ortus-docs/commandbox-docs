@@ -141,7 +141,7 @@
 @media (max-width: 560px) { .bxsites-home .cb-fbpk { grid-template-columns: minmax(0, 1fr); } }
 .bxsites-home .cb-fbpk .cb-card { padding: 16px; }
 .bxsites-home .cb-fbpk .row { display: flex; gap: 10px; align-items: center; margin-bottom: 6px; }
-.bxsites-home .cb-fbpk .row img { width: 44px; height: 44px; }
+.bxsites-home .cb-fbpk .row img { width: 52px; height: 52px; flex: 0 0 52px; }
 .bxsites-home .cb-fbpk .cb-cpy { min-width: 0; }
 .bxsites-home .cb-fbpk .cb-cpy code { white-space: nowrap; word-break: normal; overflow-x: auto; font-size: .72rem; }
 .bxsites-home .cb-fbpk .row small { display: block; color: var(--muted); line-height: 1.2; }
