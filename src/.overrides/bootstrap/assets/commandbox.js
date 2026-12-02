@@ -123,17 +123,18 @@
 				await sleep( reduce ? 0 : 230 );
 			}
 		};
-		var drawGroup = function () {
-			$( "#cb-cgroups" ).innerHTML = cgKeys.map( function ( k ) { return '<button data-k="' + k + '" class="' + ( k === cg ? "on" : "" ) + '">' + k + "</button>"; } ).join( "" );
-			$( "#cb-clist" ).innerHTML = groups[ cg ].map( function ( c, i ) { return '<button data-i="' + i + '"><code>' + c[ 0 ] + "</code><span>" + c[ 1 ] + "</span></button>"; } ).join( "" );
+		var drawGroup = function ( restoreFocus ) {
+			$( "#cb-cgroups" ).innerHTML = cgKeys.map( function ( k ) { return '<button type="button" data-k="' + k + '" class="' + ( k === cg ? "on" : "" ) + '" aria-pressed="' + ( k === cg ) + '">' + k + "</button>"; } ).join( "" );
+			$( "#cb-clist" ).innerHTML = groups[ cg ].map( function ( c, i ) { return '<button type="button" data-i="' + i + '" aria-pressed="' + ( i === 0 ) + '"><code>' + c[ 0 ] + "</code><span>" + c[ 1 ] + "</span></button>"; } ).join( "" );
 			$( "#cb-clist button" ).classList.add( "on" );
 			runCmd( groups[ cg ][ 0 ] );
+			if ( restoreFocus ) { $( '#cb-cgroups button[data-k="' + cg + '"]' ).focus(); }
 		};
 		document.addEventListener( "click", function ( e ) {
 			var g = e.target.closest( "#cb-cgroups button" );
-			if ( g ) { cg = g.dataset.k; drawGroup(); return; }
+			if ( g ) { cg = g.dataset.k; drawGroup( true ); return; }
 			var b = e.target.closest( "#cb-clist button" );
-			if ( b ) { $$( "#cb-clist button" ).forEach( function ( x ) { x.classList.remove( "on" ); } ); b.classList.add( "on" ); runCmd( groups[ cg ][ +b.dataset.i ] ); }
+			if ( b ) { $$( "#cb-clist button" ).forEach( function ( x ) { x.classList.remove( "on" ); x.setAttribute( "aria-pressed", "false" ); } ); b.classList.add( "on" ); b.setAttribute( "aria-pressed", "true" ); runCmd( groups[ cg ][ +b.dataset.i ] ); }
 		} );
 		var ccopy = $( "#cb-ccopy" );
 		if ( ccopy ) { ccopy.onclick = function () { copyText( curCmd, ccopy, "Copy" ); }; }

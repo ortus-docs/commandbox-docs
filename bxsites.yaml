@@ -14,9 +14,13 @@ theme:
             accentColorDark: "#34D399",
         }
     logo: "assets/commandbox-icon-full.svg"
-    favicon: "assets/favicon.png"
+    favicon: "assets/favicon.svg"
 search: true
 mcp: true
+extraCss:
+  - "assets/site-accessibility.css"
+extraJs:
+  - "assets/site-accessibility.js"
 nav: []
 markdown:
     enableFootnotes: true
