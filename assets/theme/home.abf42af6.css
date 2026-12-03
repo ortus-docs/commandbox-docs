@@ -27,6 +27,9 @@
 	--muted-2: #5e7269;
 	--brand1: #00c766;
 	--brand2: #00a9c9;
+	--brand-text: #006b3f;
+	--brand2-text: #00677f;
+	--grad-text: linear-gradient(90deg, var(--brand-text), var(--brand2-text));
 	--yellow: #caa300;
 	--violet: #6a4bff;
 	--grad: linear-gradient(90deg, var(--brand1), var(--brand2));
@@ -58,6 +61,9 @@
 	--muted-2: #7a98a5;
 	--brand1: #00ff78;
 	--brand2: #00dbff;
+	--brand-text: var(--brand1);
+	--brand2-text: var(--brand2);
+	--grad-text: var(--grad-diag);
 	--yellow: #fff500;
 	--violet: #7c5cff;
 	--nav-bg: rgba(4, 18, 26, .78);
@@ -113,7 +119,7 @@
 	font-size: .78rem;
 	letter-spacing: .14em;
 	text-transform: uppercase;
-	color: var(--brand1);
+	color: var(--brand-text);
 	display: inline-flex;
 	align-items: center;
 	gap: .5em;
@@ -140,6 +146,7 @@
 }
 
 .bxh-navrow {
+	position: relative;
 	display: flex;
 	align-items: center;
 	justify-content: space-between;
@@ -173,6 +180,34 @@
 .bxh-navlinks a:hover {
 	color: var(--text);
 }
+
+.bxh-nav-toggle {
+	display: none;
+	width: 36px;
+	height: 36px;
+	align-items: center;
+	justify-content: center;
+	border: 1px solid var(--border-strong);
+	border-radius: 8px;
+	background: var(--surface);
+	color: var(--text);
+	cursor: pointer;
+}
+
+.bxh-menu-icon,
+.bxh-menu-icon::before,
+.bxh-menu-icon::after {
+	width: 18px;
+	height: 2px;
+	border-radius: 2px;
+	background: currentColor;
+}
+
+.bxh-menu-icon { position: relative; }
+.bxh-menu-icon::before,
+.bxh-menu-icon::after { position: absolute; left: 0; content: ""; }
+.bxh-menu-icon::before { top: -6px; }
+.bxh-menu-icon::after { top: 6px; }
 
 .bxh-navcta {
 	display: flex;
@@ -263,7 +298,7 @@
 	border-radius: 8px;
 	border: 1px solid var(--border-strong);
 	background: transparent;
-	color: var(--muted);
+	color: var(--text);
 	cursor: pointer;
 }
 
@@ -278,9 +313,32 @@
 }
 
 @media (max-width: 760px) {
+	.bxh-navrow { gap: 10px; }
 	.bxh-navlinks {
 		display: none;
 	}
+	.bxh-nav-toggle { display: inline-flex; }
+	.bxh-navlinks.is-open {
+		position: absolute;
+		top: calc(100% + 8px);
+		left: 24px;
+		right: 24px;
+		z-index: 45;
+		display: flex;
+		flex-direction: column;
+		align-items: stretch;
+		gap: 0;
+		padding: 8px;
+		border: 1px solid var(--border-strong);
+		border-radius: 10px;
+		background: var(--surface);
+		box-shadow: 0 12px 32px var(--shadow-color);
+	}
+	.bxh-navlinks.is-open a { padding: 10px 12px; }
+}
+
+@media (max-width: 380px) {
+	.bxh-navcta > .bxh-btn { display: none; }
 }
 
 .bxh-btn {
@@ -355,7 +413,7 @@
 }
 
 .bxsites-home .grad {
-	background: var(--grad-diag);
+	background: var(--grad-text);
 	-webkit-background-clip: text;
 	background-clip: text;
 	color: transparent;
