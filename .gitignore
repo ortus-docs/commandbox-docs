@@ -1,3 +1,6 @@
 # bx-sites build output
 /site/
 /.cache/
+
+# AI
+.agents/skills/**

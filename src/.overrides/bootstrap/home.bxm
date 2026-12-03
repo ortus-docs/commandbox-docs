@@ -177,7 +177,7 @@
 </head>
 <body
 	class="bxsites-home"
-	x-data="{ dark: document.documentElement.getAttribute( 'data-theme' ) === 'dark' }"
+	x-data="{ dark: document.documentElement.getAttribute( 'data-theme' ) === 'dark', navOpen: false }"
 	x-init="$watch( 'dark', v => { document.documentElement.setAttribute( 'data-theme', v ? 'dark' : 'light' ); localStorage.setItem( 'bxsites-theme', v ? 'dark' : 'light' ) } )">
 
 	<!--- SVG gradient defs used by the brand mark / ecosystem icons --->
@@ -229,7 +229,7 @@
 			<!--- Brand mark --->
 			<a class="bxh-brand" href="#variables.basePath#">#renderBrandMark()#</a>
 			<!--- Marketing nav links --->
-			<nav class="bxh-navlinks">
+			<nav class="bxh-navlinks" id="bxh-navlinks" :class="{ 'is-open': navOpen }">
 				<a href="#variables.basePath#get-started/">Get started</a>
 				<a href="#variables.basePath#course/">Course</a>
 				<a href="#variables.cbDocs#" target="_blank" rel="noopener noreferrer">Docs &nearr;</a>
@@ -245,6 +245,9 @@
 					</bx:if>
 				</div>
 				<div class="bxh-nav-utils">
+					<button class="bxh-nav-toggle" type="button" @click="navOpen = !navOpen" :aria-expanded="navOpen.toString()" aria-controls="bxh-navlinks" aria-label="Toggle navigation">
+						<span class="bxh-menu-icon" aria-hidden="true"></span>
+					</button>
 					<!--- Locale dropdown --->
 					<bx:if variables.locales.len() gt 1>
 						#renderLocaleDropdown( variables.locales, variables.currentLocale )#
@@ -274,7 +277,7 @@
 		<div class="bxh-hero-grid">
 			<div>
 				<div class="cb-pills"><a class="cb-pill" href="#variables.basePath#releases/">Latest v#encodeForHTML( variables.cbVersion )#</a></div>
-				<h1>The CLI for <span class="grad cb-rot" id="cb-rot">tests.</span><span class="cb-cur"></span></h1>
+				<h1>The CLI for<br><span class="cb-h1-rotating"><span class="grad cb-rot" id="cb-rot">tests.</span><span class="cb-cur" aria-hidden="true"></span></span></h1>
 				<p class="lead">CommandBox installs your dependencies, runs your servers, scaffolds your apps and tests your code. Built on BoxLang, and added to any BoxLang install with one command.</p>
 				<div class="cb-install" id="cb-inst">
 					<div class="tabs"><button class="on" data-c="bx-module install bx-cli">Install</button><button data-c="box version">Verify</button><button data-c="box help">Explore</button></div>
@@ -296,9 +299,9 @@
 	<!--- Stat strip with logos --->
 	<div class="bxh-wrap">
 		<div class="cb-stats cb-rv">
-			<div><img src="#variables.basePath#assets/home/ecosystem/boxlang.svg" alt="" width="40" height="40"><div><b class="grad">BoxLang</b><span>Built on the native BoxLang runtime</span></div></div>
-			<div><img src="#variables.basePath#assets/home/ecosystem/commandbox.svg" alt="" width="40" height="40"><div><b>bx-cli</b><span>Add it with one module command</span></div></div>
-			<div><img src="#variables.basePath#assets/home/ecosystem/forgebox.svg" alt="" width="40" height="40"><div><b>ForgeBox</b><span>The registry behind <code class="cb-c">box install</code></span></div></div>
+			<div><img src="#variables.basePath#assets/home/ecosystem/boxlang.svg" alt="BoxLang logo" width="40" height="40"><div><b class="grad">BoxLang</b><span>Built on the native BoxLang runtime</span></div></div>
+			<div><img src="#variables.basePath#assets/home/ecosystem/commandbox.svg" alt="CommandBox logo" width="40" height="40"><div><b>bx-cli</b><span>Add it with one module command</span></div></div>
+			<div><img src="#variables.basePath#assets/home/ecosystem/forgebox.svg" alt="ForgeBox logo" width="40" height="40"><div><b>ForgeBox</b><span>The registry behind <code class="cb-c cb-nowrap">box install</code></span></div></div>
 			<div><span class="ic"><svg class="cb-ph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 9h11v5a5 5 0 0 1-5 5H10a5 5 0 0 1-5-5zM16 10h2a2.5 2.5 0 0 1 0 5h-2M8 3c0 1.5 1.5 1.5 1.5 3M12 3c0 1.5 1.5 1.5 1.5 3"/></svg></span><div><b>Java 21+</b><span>One JVM, every OS</span></div></div>
 		</div>
 	</div>
@@ -306,7 +309,7 @@
 	<!--- The pair: diagram + command explorer --->
 	<section class="cb-sec">
 		<div class="bxh-wrap">
-			<div class="cb-head c cb-rv"><span class="eyebrow"><svg class="cb-ph" aria-hidden="true"><use href="##cb-ph-tree-structure"/></svg>The pair</span><h2>The runtime and its <span class="grad">toolbox</span>.</h2><p>BoxLang runs your code. CommandBox manages everything around it: your packages, your servers, your tasks and your tests. Start BoxLang, any CFML engine or any Java WAR from the same command line.</p></div>
+			<div class="cb-head c cb-rv"><h2>The runtime and its <span class="grad">toolbox</span>.</h2><span class="eyebrow"><svg class="cb-ph" aria-hidden="true"><use href="##cb-ph-tree-structure"/></svg>The pair</span><p>BoxLang runs your code. CommandBox manages everything around it: your packages, your servers, your tasks and your tests. Start BoxLang, any CFML engine or any Java WAR from the same command line.</p></div>
 			<div class="cb-diagram cb-rv">
 				<svg viewBox="0 0 960 400" role="img" aria-label="CommandBox pulls packages from ForgeBox, then starts BoxLang, any CFML engine or any Java WAR, and runs tests, all on the BoxLang runtime">
 					<text class="dlab" x="30" y="30">REGISTRY</text><text class="dlab" x="340" y="30">COMMANDBOX (bx-cli)</text><text class="dlab" x="710" y="30">SERVERS AND TESTS</text>
@@ -331,8 +334,8 @@
 				</svg>
 			</div>
 			<div class="cb-rv" style="margin-top:30px">
-				<div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center"><h3 style="font-size:1.3rem;margin:0">Try the commands</h3><div class="cb-tabbar" id="cb-cgroups"></div></div>
-				<div class="cb-cmdx"><div class="cb-cmdlist" id="cb-clist"></div>
+				<div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center"><h3 style="font-size:1.3rem;margin:0">Try the commands</h3><div class="cb-tabbar" id="cb-cgroups" role="group" aria-label="Command categories"></div></div>
+				<div class="cb-cmdx"><div class="cb-cmdlist" id="cb-clist" role="group" aria-label="Commands in selected category"></div>
 					<div class="cb-win"><div class="cb-bar"><div class="cb-dots"><i></i><i></i><i></i></div><div class="ft"><span>~/my-app</span></div><button class="cp" id="cb-ccopy">Copy</button></div><div class="cb-term" id="cb-cterm" style="min-height:230px"></div></div></div>
 			</div>
 		</div>
@@ -341,7 +344,7 @@
 	<!--- Watch it run --->
 	<section class="cb-sec alt">
 		<div class="bxh-wrap">
-			<div class="cb-head cb-rv"><span class="eyebrow"><svg class="cb-ph" aria-hidden="true"><use href="##cb-ph-play-circle"/></svg>Watch it run</span><h2>Real sessions, start to finish.</h2><p>Short terminal recordings of the commands people use every day. Pause, scrub and copy along.</p></div>
+			<div class="cb-head cb-rv"><h2>Real sessions, start to finish.</h2><span class="eyebrow"><svg class="cb-ph" aria-hidden="true"><use href="##cb-ph-play-circle"/></svg>Watch it run</span><p>Short terminal recordings of the commands people use every day. Pause, scrub and copy along.</p></div>
 			<div class="cb-rv">
 				<div class="cb-tabbar cb-rec-tabs" id="cb-rtabs"></div>
 				<div class="cb-win"><div class="cb-bar"><div class="cb-dots"><i></i><i></i><i></i></div><div class="ft"><span id="cb-rtitle">recording</span></div></div>
@@ -354,7 +357,7 @@
 	<!--- Everything included --->
 	<section class="cb-sec">
 		<div class="bxh-wrap">
-			<div class="cb-head cb-rv"><span class="eyebrow"><svg class="cb-ph" aria-hidden="true"><use href="##cb-ph-squares-four"/></svg>Everything included</span><h2>One CLI for the whole workflow.</h2><p>Every command in the same shell, with the same flags and the same tab completion.</p></div>
+			<div class="cb-head cb-rv"><h2>One CLI for the whole workflow.</h2><span class="eyebrow"><svg class="cb-ph" aria-hidden="true"><use href="##cb-ph-squares-four"/></svg>Everything included</span><p>Every command in the same shell, with the same flags and the same tab completion.</p></div>
 			<div class="cb-grid4">
 				<div class="cb-card cb-rv"><div class="ic"><svg class="cb-ph" aria-hidden="true"><use href="##cb-ph-package"/></svg></div><h3>Package manager</h3><p><code class="cb-c">box install</code> from ForgeBox, Git, URLs or folders.</p></div>
 				<div class="cb-card cb-span2 cb-rv" style="--d:.06s"><div class="ic"><svg class="cb-ph" aria-hidden="true"><use href="##cb-ph-hard-drives"/></svg></div><h3>Embedded servers</h3><p><code class="cb-c">box server start</code>. One command, any kind of server.</p>
@@ -371,15 +374,15 @@
 	<!--- CLI modules --->
 	<section class="cb-sec alt">
 		<div class="bxh-wrap">
-			<div class="cb-head cb-rv"><span class="eyebrow"><svg class="cb-ph" aria-hidden="true"><use href="##cb-ph-puzzle-piece"/></svg>Extend it</span><h2>CLI modules built on CommandBox.</h2><p>CommandBox is the base. These modules add commands for the tools you build with. Paste a command into the CommandBox shell.</p></div>
+			<div class="cb-head cb-rv"><h2>CLI modules built on CommandBox.</h2><span class="eyebrow"><svg class="cb-ph" aria-hidden="true"><use href="##cb-ph-puzzle-piece"/></svg>Extend it</span><p>CommandBox is the base. These modules add commands for the tools you build with. Paste a command into the CommandBox shell.</p></div>
 			<div class="cb-grid4">
-				<div class="cb-card cb-rv" style="--d:0.00s"><img class="logo" src="#variables.basePath#assets/home/ecosystem/coldbox.svg" alt="" width="40" height="40"><h3>ColdBox CLI</h3><p>The official CLI for the ColdBox Framework.</p><div class="cb-cpy"><code>install coldbox-cli</code><button class="cb-copy cb-cpb" data-cp="install coldbox-cli" aria-label="Copy install command for ColdBox CLI">Copy</button></div></div>
-				<div class="cb-card cb-rv" style="--d:0.05s"><img class="logo" src="#variables.basePath#assets/home/ecosystem/boxlang.svg" alt="" width="40" height="40"><h3>BoxLang CLI</h3><p>CommandBox BoxLang CLI tools.</p><div class="cb-cpy"><code>install commandbox-boxlang</code><button class="cb-copy cb-cpb" data-cp="install commandbox-boxlang" aria-label="Copy install command for BoxLang CLI">Copy</button></div></div>
-				<div class="cb-card cb-rv" style="--d:0.10s"><img class="logo" src="#variables.basePath#assets/home/ecosystem/testbox.svg" alt="" width="40" height="40"><h3>TestBox CLI</h3><p>Run, report on and generate tests.</p><div class="cb-cpy"><code>install testbox-cli</code><button class="cb-copy cb-cpb" data-cp="install testbox-cli" aria-label="Copy install command for TestBox CLI">Copy</button></div></div>
-				<div class="cb-card cb-rv" style="--d:0.15s"><img class="logo" src="#variables.basePath#assets/home/ecosystem/contentbox.svg" alt="" width="40" height="40"><h3>ContentBox CLI</h3><p>The official CLI for the ContentBox modular CMS.</p><div class="cb-cpy"><code>install contentbox-cli</code><button class="cb-copy cb-cpb" data-cp="install contentbox-cli" aria-label="Copy install command for ContentBox CLI">Copy</button></div></div>
-				<div class="cb-card cb-rv" style="--d:0.00s"><img class="logo" src="#variables.basePath#assets/home/ecosystem/cfmigrations.svg" alt="" width="40" height="40"><h3>Database Migrations</h3><p>Run your cfmigrations from CommandBox.</p><div class="cb-cpy"><code>install commandbox-migrations</code><button class="cb-copy cb-cpb" data-cp="install commandbox-migrations" aria-label="Copy install command for Database Migrations">Copy</button></div></div>
+				<div class="cb-card cb-rv" style="--d:0.00s"><img class="logo" src="#variables.basePath#assets/home/ecosystem/coldbox.svg" alt="ColdBox logo" width="40" height="40"><h3>ColdBox CLI</h3><p>The official CLI for the ColdBox Framework.</p><div class="cb-cpy"><code>install coldbox-cli</code><button class="cb-copy cb-cpb" data-cp="install coldbox-cli" aria-label="Copy install command for ColdBox CLI">Copy</button></div></div>
+				<div class="cb-card cb-rv" style="--d:0.05s"><img class="logo" src="#variables.basePath#assets/home/ecosystem/boxlang.svg" alt="BoxLang logo" width="40" height="40"><h3>BoxLang CLI</h3><p>CommandBox BoxLang CLI tools.</p><div class="cb-cpy"><code>install commandbox-boxlang</code><button class="cb-copy cb-cpb" data-cp="install commandbox-boxlang" aria-label="Copy install command for BoxLang CLI">Copy</button></div></div>
+				<div class="cb-card cb-rv" style="--d:0.10s"><img class="logo" src="#variables.basePath#assets/home/ecosystem/testbox.svg" alt="TestBox logo" width="40" height="40"><h3>TestBox CLI</h3><p>Run, report on and generate tests.</p><div class="cb-cpy"><code>install testbox-cli</code><button class="cb-copy cb-cpb" data-cp="install testbox-cli" aria-label="Copy install command for TestBox CLI">Copy</button></div></div>
+				<div class="cb-card cb-rv" style="--d:0.15s"><img class="logo" src="#variables.basePath#assets/home/ecosystem/contentbox.svg" alt="ContentBox logo" width="40" height="40"><h3>ContentBox CLI</h3><p>The official CLI for the ContentBox modular CMS.</p><div class="cb-cpy"><code>install contentbox-cli</code><button class="cb-copy cb-cpb" data-cp="install contentbox-cli" aria-label="Copy install command for ContentBox CLI">Copy</button></div></div>
+				<div class="cb-card cb-rv" style="--d:0.00s"><img class="logo" src="#variables.basePath#assets/home/ecosystem/cfmigrations.svg" alt="CFMigrations logo" width="40" height="40"><h3>Database Migrations</h3><p>Run your cfmigrations from CommandBox.</p><div class="cb-cpy"><code>install commandbox-migrations</code><button class="cb-copy cb-cpb" data-cp="install commandbox-migrations" aria-label="Copy install command for Database Migrations">Copy</button></div></div>
 				<div class="cb-card cb-rv" style="--d:0.05s"><div class="ic"><svg class="cb-ph" aria-hidden="true"><use href="##cb-ph-sliders-horizontal"/></svg></div><h3>CFConfig</h3><p>Import, export, transfer and manage CF engine configuration. <a href="https://cfconfig.ortusbooks.com/" target="_blank" rel="noopener noreferrer">Docs &nearr;</a></p><div class="cb-cpy"><code>install commandbox-cfconfig</code><button class="cb-copy cb-cpb" data-cp="install commandbox-cfconfig" aria-label="Copy install command for CFConfig">Copy</button></div></div>
-				<div class="cb-card cb-rv" style="--d:0.10s"><img class="logo" src="#variables.basePath#assets/home/ecosystem/docbox.svg" alt="" width="40" height="40"><h3>DocBox</h3><p>Generate API docs from the command line via DocBox.</p><div class="cb-cpy"><code>install commandbox-docbox</code><button class="cb-copy cb-cpb" data-cp="install commandbox-docbox" aria-label="Copy install command for DocBox">Copy</button></div></div>
+				<div class="cb-card cb-rv" style="--d:0.10s"><img class="logo" src="#variables.basePath#assets/home/ecosystem/docbox.svg" alt="DocBox logo" width="40" height="40"><h3>DocBox</h3><p>Generate API docs from the command line via DocBox.</p><div class="cb-cpy"><code>install commandbox-docbox</code><button class="cb-copy cb-cpb" data-cp="install commandbox-docbox" aria-label="Copy install command for DocBox">Copy</button></div></div>
 				<div class="cb-card cb-rv" style="--d:0.15s"><div class="ic"><svg class="cb-ph" aria-hidden="true"><use href="##cb-ph-train"/></svg></div><h3>Bullet Train</h3><p>A zsh-inspired prompt customizer for CommandBox.</p><div class="cb-cpy"><code>install commandbox-bullet-train</code><button class="cb-copy cb-cpb" data-cp="install commandbox-bullet-train" aria-label="Copy install command for Bullet Train">Copy</button></div></div>
 			</div>
 		</div>
@@ -397,7 +400,7 @@
 	<!--- Built on BoxLang --->
 	<section class="cb-sec alt">
 		<div class="bxh-wrap">
-			<div class="cb-head cb-rv"><span class="eyebrow"><svg class="cb-ph" aria-hidden="true"><use href="##cb-ph-cube"/></svg>Built on BoxLang</span><h2>One command to add. <span class="grad">One to upgrade.</span></h2><p>CommandBox is a BoxLang module, so it installs and updates the same way as every other module.</p></div>
+			<div class="cb-head cb-rv"><h2>One command to add. <span class="grad">One to upgrade.</span></h2><span class="eyebrow"><svg class="cb-ph" aria-hidden="true"><use href="##cb-ph-cube"/></svg>Built on BoxLang</span><p>CommandBox is a BoxLang module, so it installs and updates the same way as every other module.</p></div>
 			<div class="cb-three">
 				<div class="cb-card cb-rv"><h3><span class="cb-pulse"></span>Install</h3><p>With BoxLang installed, run <code class="cb-c">bx-module install bx-cli</code> and the <code class="cb-c">box</code> command is ready.</p></div>
 				<div class="cb-card cb-rv" style="--d:.1s"><h3><span class="cb-pulse"></span>Upgrade</h3><p>Stay current with <code class="cb-c">bx-module update bx-cli</code>. Pin a version when you need to.</p></div>
@@ -409,14 +412,14 @@
 	<!--- ForgeBox --->
 	<section class="cb-sec">
 		<div class="bxh-wrap cb-split">
-			<div class="cb-rv"><span class="eyebrow"><img src="#variables.basePath#assets/home/ecosystem/forgebox.svg" alt="" width="22" height="22" style="vertical-align:-5px">ForgeBox</span><h2 style="font-size:clamp(1.8rem,3.2vw,2.4rem);font-weight:800;margin:12px 0;letter-spacing:-.02em">Every package, one registry.</h2><p style="color:var(--muted)">ForgeBox is where BoxLang and CFML packages live. <code class="cb-c">box install</code> pulls from it by default, and <code class="cb-c">box publish</code> puts yours there.</p><div class="hero-actions" style="margin-top:18px"><a class="bxh-btn bxh-btn-primary" href="https://www.forgebox.io" target="_blank" rel="noopener noreferrer">Browse ForgeBox &nearr;</a></div></div>
+			<div class="cb-rv"><span class="eyebrow"><img src="#variables.basePath#assets/home/ecosystem/forgebox.svg" alt="ForgeBox logo" width="22" height="22" style="vertical-align:-5px">ForgeBox</span><h2 style="font-size:clamp(1.8rem,3.2vw,2.4rem);font-weight:800;margin:12px 0;letter-spacing:-.02em">Every package, one registry.</h2><p style="color:var(--muted)">ForgeBox is where BoxLang and CFML packages live. <code class="cb-c">box install</code> pulls from it by default, and <code class="cb-c">box publish</code> puts yours there.</p><div class="hero-actions" style="margin-top:18px"><a class="bxh-btn bxh-btn-primary" href="https://www.forgebox.io" target="_blank" rel="noopener noreferrer">Browse ForgeBox &nearr;</a></div></div>
 			<div class="cb-fbpk cb-rv" style="--d:.1s">
-				<div class="cb-card"><div class="row"><img src="#variables.basePath#assets/home/ecosystem/coldbox.svg" alt="" width="32" height="32"><div><b>coldbox</b><small>MVC framework</small></div></div><div class="cb-cpy"><code>box install coldbox</code></div></div>
-				<div class="cb-card"><div class="row"><img src="#variables.basePath#assets/home/ecosystem/testbox.svg" alt="" width="32" height="32"><div><b>testbox</b><small>Testing framework</small></div></div><div class="cb-cpy"><code>box install testbox</code></div></div>
-				<div class="cb-card"><div class="row"><img src="#variables.basePath#assets/home/ecosystem/cbsecurity.svg" alt="" width="32" height="32"><div><b>cbsecurity</b><small>Security module</small></div></div><div class="cb-cpy"><code>box install cbsecurity</code></div></div>
-				<div class="cb-card"><div class="row"><img src="#variables.basePath#assets/home/ecosystem/cbvalidation.svg" alt="" width="32" height="32"><div><b>cbvalidation</b><small>Validation module</small></div></div><div class="cb-cpy"><code>box install cbvalidation</code></div></div>
-				<div class="cb-card"><div class="row"><img src="#variables.basePath#assets/home/ecosystem/qb.svg" alt="" width="32" height="32"><div><b>qb</b><small>Query builder</small></div></div><div class="cb-cpy"><code>box install qb</code></div></div>
-				<div class="cb-card"><div class="row"><img src="#variables.basePath#assets/home/ecosystem/cbwire.svg" alt="" width="32" height="32"><div><b>cbwire</b><small>Reactive components</small></div></div><div class="cb-cpy"><code>box install cbwire</code></div></div>
+				<div class="cb-card"><div class="row"><img src="#variables.basePath#assets/home/ecosystem/coldbox.svg" alt="ColdBox logo" width="52" height="52"><div><b>coldbox</b><small>MVC framework</small></div></div><div class="cb-cpy"><code>box install coldbox</code><button class="cb-copy cb-cpb" data-cp="box install coldbox" aria-label="Copy box install coldbox">Copy</button></div></div>
+				<div class="cb-card"><div class="row"><img src="#variables.basePath#assets/home/ecosystem/testbox.svg" alt="TestBox logo" width="52" height="52"><div><b>testbox</b><small>Testing framework</small></div></div><div class="cb-cpy"><code>box install testbox</code><button class="cb-copy cb-cpb" data-cp="box install testbox" aria-label="Copy box install testbox">Copy</button></div></div>
+				<div class="cb-card"><div class="row"><img src="#variables.basePath#assets/home/ecosystem/cbsecurity.svg" alt="cbSecurity logo" width="52" height="52"><div><b>cbsecurity</b><small>Security module</small></div></div><div class="cb-cpy"><code>box install cbsecurity</code><button class="cb-copy cb-cpb" data-cp="box install cbsecurity" aria-label="Copy box install cbsecurity">Copy</button></div></div>
+				<div class="cb-card"><div class="row"><img src="#variables.basePath#assets/home/ecosystem/cbvalidation.svg" alt="cbValidation logo" width="52" height="52"><div><b>cbvalidation</b><small>Validation module</small></div></div><div class="cb-cpy"><code>box install cbvalidation</code><button class="cb-copy cb-cpb" data-cp="box install cbvalidation" aria-label="Copy box install cbvalidation">Copy</button></div></div>
+				<div class="cb-card"><div class="row"><img src="#variables.basePath#assets/home/ecosystem/qb.svg" alt="qb logo" width="52" height="52"><div><b>qb</b><small>Query builder</small></div></div><div class="cb-cpy"><code>box install qb</code><button class="cb-copy cb-cpb" data-cp="box install qb" aria-label="Copy box install qb">Copy</button></div></div>
+				<div class="cb-card"><div class="row"><img src="#variables.basePath#assets/home/ecosystem/cbwire.svg" alt="cbWire logo" width="52" height="52"><div><b>cbwire</b><small>Reactive components</small></div></div><div class="cb-cpy"><code>box install cbwire</code><button class="cb-copy cb-cpb" data-cp="box install cbwire" aria-label="Copy box install cbwire">Copy</button></div></div>
 			</div>
 		</div>
 	</section>
@@ -437,7 +440,7 @@
 	<!--- Professional open source and support --->
 	<section class="cb-sec" id="support" style="scroll-margin-top:70px">
 		<div class="bxh-wrap">
-			<div class="cb-head c cb-rv"><span class="eyebrow"><svg class="cb-ph" aria-hidden="true"><use href="##cb-ph-handshake"/></svg>Professional open source</span><h2>Free and open source. <span class="grad">Professional when you need it.</span></h2><p>CommandBox is free under Apache 2.0. The professional version, CommandBox Pro, adds server features for teams running BoxLang in production, with support from the people who build it.</p></div>
+			<div class="cb-head c cb-rv"><h2>Free and open source. <span class="grad">Professional when you need it.</span></h2><span class="eyebrow"><svg class="cb-ph" aria-hidden="true"><use href="##cb-ph-handshake"/></svg>Professional open source</span><p>CommandBox is free under Apache 2.0. The professional version, CommandBox Pro, adds server features for teams running BoxLang in production, with support from the people who build it.</p></div>
 			<div class="cb-pro2">
 				<div class="cb-pcard cb-rv">
 					<span class="cb-ptag">Free and open source</span><h3>CommandBox</h3><p style="color:var(--muted);font-size:.9rem;margin:0">Apache 2.0. Everything you need to build, run and ship.</p>
@@ -474,7 +477,7 @@
 	<!--- BoxLang ecosystem --->
 	<section class="cb-sec alt">
 		<div class="bxh-wrap">
-			<div class="cb-head c"><span class="eyebrow"><svg class="cb-ph" aria-hidden="true"><use href="##cb-ph-planet"/></svg>Part of the BoxLang ecosystem</span><h2>Works with everything you already use.</h2></div>
+			<div class="cb-head c"><h2>Works with everything you already use.</h2><span class="eyebrow"><svg class="cb-ph" aria-hidden="true"><use href="##cb-ph-planet"/></svg>Part of the BoxLang ecosystem</span></div>
 			<div class="eco-grid">
 				<a class="eco-card" style="--d:0.00s" href="https://boxlang.io" target="_blank" rel="noopener noreferrer"><div class="ic" style="position:relative"><img src="#variables.basePath#assets/home/ecosystem/boxlang.svg" width="52" height="52" loading="lazy" alt="BoxLang"></div><b>BoxLang <span class="eco-arrow" aria-hidden="true">&nearr;</span></b><span>The modern JVM language.</span></a>
 				<a class="eco-card" style="--d:0.05s" href="https://ai.boxlang.io" target="_blank" rel="noopener noreferrer"><div class="ic" style="position:relative"><img src="#variables.basePath#assets/home/ecosystem/boxlang.svg" width="52" height="52" loading="lazy" alt="BoxLang AI"><i style="position:absolute;right:-8px;bottom:-4px;font:800 .62rem var(--mono);font-style:normal;color:##03130c;background:var(--grad);border-radius:6px;padding:1px 6px">AI</i></div><b>BoxLang AI <span class="eco-arrow" aria-hidden="true">&nearr;</span></b><span>AI providers, agents and tools for BoxLang.</span></a>
@@ -494,7 +497,7 @@
 	<!--- FAQ --->
 	<section class="cb-sec">
 		<div class="bxh-wrap" style="max-width:860px">
-			<div class="cb-head cb-rv"><span class="eyebrow"><svg class="cb-ph" aria-hidden="true"><use href="##cb-ph-question"/></svg>FAQ</span><h2>Common questions.</h2></div>
+			<div class="cb-head cb-rv"><h2>Common questions.</h2><span class="eyebrow"><svg class="cb-ph" aria-hidden="true"><use href="##cb-ph-question"/></svg>FAQ</span></div>
 			<div class="cb-faq cb-rv">
 				<details><summary>How do I install CommandBox?</summary><p>Install BoxLang, then run <code>bx-module install bx-cli</code>. The command is the same on every OS.</p></details>
 				<details><summary>What do I need installed first?</summary><p>BoxLang, which needs Java 21 or newer. The quick installer can fetch Java for you with <code>--with-jre</code>.</p></details>
