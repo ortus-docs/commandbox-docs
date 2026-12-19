@@ -19,8 +19,10 @@ search: true
 mcp: true
 extraCss:
   - "assets/site-accessibility.css"
+  - "assets/platform-menu.css"
 extraJs:
   - "assets/site-accessibility.js"
+  - "assets/platform-menu.js"
 nav: []
 markdown:
     enableFootnotes: true

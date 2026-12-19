@@ -232,6 +232,7 @@
 			<nav class="bxh-navlinks" id="bxh-navlinks" :class="{ 'is-open': navOpen }">
 				<a href="#variables.basePath#get-started/">Get started</a>
 				<a href="#variables.basePath#course/">Course</a>
+				<bx:include template="includes/platform-menu.bxm">
 				<a href="#variables.cbDocs#" target="_blank" rel="noopener noreferrer">Docs &nearr;</a>
 				<a href="https://www.forgebox.io" target="_blank" rel="noopener noreferrer">ForgeBox &nearr;</a>
 				<a href="#variables.basePath#releases/">Releases</a>
