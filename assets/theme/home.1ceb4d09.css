@@ -312,7 +312,7 @@
 	height: 16px;
 }
 
-@media (max-width: 760px) {
+@media (max-width: 1180px) {
 	.bxh-navrow { gap: 10px; }
 	.bxh-navlinks {
 		display: none;

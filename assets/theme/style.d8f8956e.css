@@ -3252,3 +3252,17 @@ a.button.primary {
 	color: var(--bxsites-accent);
 	font-weight: 600;
 }
+
+/* Nav badge - an optional label on a nav entry (nav.json's own `badgeLatest`, NavBuilder.bx) */
+.nav-badge {
+	display: inline-block;
+	margin-left: .4em;
+	padding: .05em .55em;
+	border-radius: 999px;
+	font-size: .72em;
+	font-weight: 600;
+	line-height: 1.5;
+	color: var(--bxsites-accent);
+	background: color-mix(in srgb, var(--bxsites-accent) 16%, transparent);
+	vertical-align: middle;
+}
